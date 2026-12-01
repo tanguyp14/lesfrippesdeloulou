@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.title",
           "settings": {
-            "text": "<h1>LES NOUVEAUTÉS&nbsp;</h1>",
+            "text": "<p>{{ closest.collection.title }}</p>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
