@@ -604,7 +604,7 @@
       },
       "name": "t:names.featured_product",
       "settings": {
-        "product": "pochette-monogram-louis-vuitton",
+        "product": "blazer-zadig-voltaire",
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding-block-start": 0,
