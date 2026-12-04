@@ -46,7 +46,7 @@
         if excluded_handles contains collection.handle or collection.handle == blank
           continue
         endif
-        if section.settings.hide_empty_collections and collection.products_count == 0
+        if section.settings.hide_empty_collections and collection.all_products_count == 0
           continue
         endif
         assign letter = collection.handle | slice: 0 | upcase
@@ -65,12 +65,12 @@
               {% if excluded_handles contains collection.handle or collection.handle == blank %}{% continue %}{% endif %}
               {% assign collection_letter = collection.handle | slice: 0 | upcase %}
               {% if collection_letter != letter %}{% continue %}{% endif %}
-              {% if section.settings.hide_empty_collections and collection.products_count == 0 %}{% continue %}{% endif %}
+              {% if section.settings.hide_empty_collections and collection.all_products_count == 0 %}{% continue %}{% endif %}
               <li>
                 <a class="brand-index__link" href="{{ collection.url }}">
                   <span class="brand-index__name">{{ collection.title }}</span>
-                  {%- if collection.products_count > 0 -%}
-                    <span class="brand-index__count">{{ collection.products_count }}</span>
+                  {%- if collection.all_products_count > 0 -%}
+                    <span class="brand-index__count">{{ collection.all_products_count }}</span>
                   {%- endif -%}
                 </a>
               </li>
@@ -83,7 +83,7 @@
   {% capture list_items %}
     {% for collection in section_collections limit: max_items %}
       {% if excluded_handles contains collection.handle %}{% continue %}{% endif %}
-      {% if section.settings.hide_empty_collections and collection.products_count == 0 %}{% continue %}{% endif %}
+      {% if section.settings.hide_empty_collections and collection.all_products_count == 0 %}{% continue %}{% endif %}
       <div class="resource-list__item">
         {% content_for 'block', type: '_collection-card', id: 'static-collection-card', closest.collection: collection %}
       </div>

@@ -71,12 +71,54 @@
     endif
   endif
 %}
+{% liquid
+  # Les Archives de Loulou : un menu « à plat » (ex. Les marques) est trié de A à Z, réparti sur
+  # plusieurs colonnes, et les collections sans aucun produit sont masquées.
+  assign flat_links = true
+  for link in parent_link.links
+    if link.links != blank
+      assign flat_links = false
+      break
+    endif
+  endfor
+  if menu_content_type == 'collection_images' or parent_link.links.size <= links_before_wrap
+    assign flat_links = false
+  endif
+
+  if flat_links
+    assign flat_visible_count = 0
+    for link in parent_link.links
+      if link.type == 'collection_link' and link.object.all_products_count == 0
+        continue
+      endif
+      assign flat_visible_count = flat_visible_count | plus: 1
+    endfor
+    assign flat_column_span = flat_visible_count | divided_by: 8.0 | ceil | at_least: 1 | at_most: 4
+    assign column_count = flat_column_span
+  endif
+%}
 <ul
   data-menu-list-id="{{ id }}"
   class="mega-menu__list list-unstyled"
   style="--menu-image-border-radius: {{ image_border_radius }}px;"
 >
+  {% if flat_links %}
+    {% assign sorted_links = parent_link.links | sort_natural: 'title' %}
+    <li class="mega-menu__column mega-menu__column--span-{{ flat_column_span }}">
+      <ul class="list-unstyled mega-menu__flat-list" style="column-count: {{ flat_column_span }};">
+        {% for link in sorted_links %}
+          {% if link.type == 'collection_link' and link.object.all_products_count == 0 %}{% continue %}{% endif %}
+          <li style="break-inside: avoid;">
+            <a href="{{ link.url }}" class="mega-menu__link">
+              <span class="wrap-text">{{- link.title -}}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </li>
+  {% endif %}
   {% for link in parent_link.links %}
+    {% if flat_links %}{% break %}{% endif %}
     {% liquid
       # Decide whether to open a column span, and how many columns of the grid to span
       if forloop.first or open_column_span == false
