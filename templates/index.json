@@ -485,7 +485,7 @@
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/IMG_6557_ec8d20de-2a08-44a8-9523-2a07caf82884.jpg",
+        "image_1": "shopify://shop_images/LA-D001-048-IMG_7125.heic",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
@@ -519,7 +519,7 @@
       "type": "featured-instagram",
       "name": "Mise en avant Instagram",
       "settings": {
-        "main_image": "shopify://shop_images/IMG_6699.jpg",
+        "main_image": "shopify://shop_images/IMG_7471_a3c7a8ef-a6e0-40c6-9120-c67fdff387f3.jpg",
         "layout": "media-left",
         "title": "Suivez-nous sur instagram",
         "card_image": "shopify://shop_images/WhatsApp_Image_2026-12-01_at_18.03.19.jpg",
