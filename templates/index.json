@@ -93,7 +93,7 @@
       "settings": {
         "mobile_tiles": true,
         "show_count": true,
-        "section_width": "full-width",
+        "section_width": "page-width",
         "alignment": "left",
         "image_position": "right",
         "background_color": "{{ settings.color_palette.background }}",
