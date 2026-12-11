@@ -455,7 +455,7 @@
         "text_hzq6cM": {
           "type": "text",
           "settings": {
-            "text": "<p>Foulard Hermès Vintage</p>",
+            "text": "<p>Casquette Maison Margiela</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "right",
@@ -485,13 +485,13 @@
       "name": "t:names.hero",
       "settings": {
         "media_type_1": "image",
-        "image_1": "shopify://shop_images/LA-D001-048-IMG_7125.heic",
+        "image_1": "shopify://shop_images/IMG_8068.jpg",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
-        "link": "shopify://products/foulard-hermes",
+        "link": "shopify://products/casquette-maison-margiela",
         "open_in_new_tab": false,
         "content_direction": "row",
         "vertical_on_mobile": true,
