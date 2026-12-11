@@ -71,7 +71,7 @@
           "type": "category",
           "settings": {
             "title": "Les nouveautés",
-            "link": "/collections/all?view=nouveautes&sort_by=created-descending",
+            "link": "shopify://collections/les-nouveautes",
             "image": "shopify://shop_images/IMG_6644.jpg"
           }
         },
@@ -405,7 +405,7 @@
       },
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "les-nouveautes",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 14,
