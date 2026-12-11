@@ -79,7 +79,7 @@
           "type": "category",
           "settings": {
             "title": "Les archives vendues",
-            "link": "/collections/all?view=vendues&filter.v.availability=0",
+            "link": "/collections/plus-en-vente?view=vendues",
             "image": "shopify://shop_images/IMG_6720.jpg"
           }
         }

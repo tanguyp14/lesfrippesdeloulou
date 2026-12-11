@@ -47,7 +47,7 @@
             {{ 'collection-apparel-1' | placeholder_svg_tag: 'category-tiles__image category-links__placeholder' }}
           {% endif %}
           <span class="category-tiles__label">
-            <span class="category-tiles__title">{{ block.settings.title | escape }}</span>
+            <span class="category-tiles__title">{{ block.settings.title | escape }}{% if section.settings.show_count and link_collection != blank %}&nbsp;<sup class="category-tiles__count">{{ link_collection.all_products_count }}</sup>{% endif %}</span>
             <span class="category-tiles__arrow" aria-hidden="true">&rarr;</span>
           </span>
         </a>
@@ -88,10 +88,8 @@
             {{- block.settings.title | escape -}}
             {%- liquid
               assign show_count = false
-              if section.settings.show_count and link_collection != blank and link_collection.all_products_count > 0
-                unless block.settings.link contains '?'
-                  assign show_count = true
-                endunless
+              if section.settings.show_count and link_collection != blank
+                assign show_count = true
               endif
             -%}
             {%- if show_count -%}
